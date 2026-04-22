@@ -1,0 +1,29 @@
+@model TourGuide.Models.Attraction
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<article class="attraction-page">
+    <p>
+        <a class="link-button" asp-controller="Cities" asp-action="Index">На главную</a>
+    </p>
+    <a class="back-link" asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId">Назад к городу @Model.City?.Name</a>
+
+    <div class="details-hero">
+        <img src="@Model.PhotoPath" alt="@Model.Name" class="details-hero__image" />
+        <div class="details-hero__info">
+            <h1>@Model.Name</h1>
+            <p><strong>Город:</strong> @Model.City?.Name</p>
+            <p><strong>Часы работы:</strong> @Model.WorkingHours</p>
+            <p><strong>Цена билета:</strong> @Model.TicketPrice</p>
+            <p class="lead">@Model.Description</p>
+        </div>
+    </div>
+
+    <section class="section-block">
+        <h2>История</h2>
+        <p>@Model.History</p>
+        <p>Это место тесно связано с развитием города @Model.City?.Name и отражает его культурные, архитектурные и общественные изменения в разные эпохи.</p>
+        <p>Сегодня объект имеет не только историческую, но и туристическую ценность: сюда приходят, чтобы увидеть знаковые детали архитектуры, узнать локальные традиции и почувствовать атмосферу города.</p>
+    </section>
+</article>

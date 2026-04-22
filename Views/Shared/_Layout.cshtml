@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Туристический гид</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="hero">
+        <div class="shell hero__content">
+            <a class="brand" asp-controller="Cities" asp-action="Index">Туристический гид</a>
+            <nav>
+                <a asp-controller="Cities" asp-action="Index">Города</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell page">
+        @RenderBody()
+    </main>
+</body>
+</html>

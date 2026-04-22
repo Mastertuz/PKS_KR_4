@@ -1,0 +1,41 @@
+@model IEnumerable<TourGuide.Models.City>
+@{
+    ViewData["Title"] = "Города";
+    var searchString = ViewBag.SearchString as string;
+}
+
+<section class="page-head">
+    <div>
+        <h1>Туристический гид</h1>
+        <p>Выберите город и изучите его историю, региональные особенности и главные достопримечательности.</p>
+    </div>
+
+    <form class="search-form" asp-action="Index" method="get">
+        <input type="text" name="searchString" value="@searchString" placeholder="Поиск города по названию" />
+        <button type="submit">Найти</button>
+    </form>
+</section>
+
+<section class="cards">
+    @foreach (var city in Model)
+    {
+        <a class="card-link" asp-action="Details" asp-route-id="@city.Id">
+            <article class="card city-card">
+                <img src="@city.PhotoPath" alt="@city.Name" class="card__image" />
+                <div class="card__body">
+                    <div class="card__title-row">
+                        <h2>@city.Name</h2>
+                        <img src="@city.CoatOfArmsPath" alt="Герб @city.Name" class="card__coat" />
+                    </div>
+                    <p><strong>Регион:</strong> @city.Region</p>
+                    <p><strong>Население:</strong> @city.Population.ToString("N0")</p>
+                </div>
+            </article>
+        </a>
+    }
+</section>
+
+@if (!Model.Any())
+{
+    <p class="empty-state">По вашему запросу города не найдены.</p>
+}
